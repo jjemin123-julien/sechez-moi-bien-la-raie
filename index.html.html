@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang='fr'>
+<head>
+  <meta charset='UTF-8'>
+  <title>Séchez-moi bien la raie – Précommande</title>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px #0001; padding: 32px; }
+    .cover { width: 100%; border-radius: 8px; margin-bottom: 24px; }
+    .author-photo { width: 120px; border-radius: 50%; margin: 16px auto 24px auto; display: block; }
+    h1 { text-align: center; color: #222; }
+    .catch { font-size: 1.2em; font-style: italic; color: #444; margin-bottom: 18px; }
+    .bullets { margin-bottom: 24px; }
+    .bullets li { margin-bottom: 8px; }
+    form { margin-bottom: 24px; }
+    label { display: block; margin-top: 12px; }
+    input, textarea { width: 100%; padding: 8px; margin-top: 4px; border-radius: 4px; border: 1px solid #ccc; }
+    button { background: #222; color: #fff; border: none; padding: 12px 24px; border-radius: 6px; font-size: 1.1em; cursor: pointer; margin-top: 16px; display: block; width: 100%; }
+    .paypal-section { margin: 32px 0; text-align: center; }
+    footer { text-align: center; color: #888; font-size: 0.9em; margin-top: 32px; }
+  </style>
+  <script src='https://www.paypal.com/sdk/js?client-id=BAAXCdveTCSkh4OZCYO5jpvgiMAXd6qja5RDWYJBL-Ju6bDjBq-PLUYgtJ0AHeHCcf2MGDlhBG3P3n_InM&components=hosted-buttons&disable-funding=venmo&currency=EUR'></script>
+</head>
+<body>
+  <div class='container'>
+    <img src='couverture.jpg' alt='Couverture du livre Séchez-moi bien la raie' class='cover'>
+    <h1>Séchez-moi bien la raie</h1>
+    <div class='catch'>
+      Faut pas se leurrer un jour on sera tous vieux et moches. Isabelle, Salimata ou Ivana viendront nous nourrir, nous soigner et nous laver les fesses, nous leur dirons… séchez-moi bien la raie !
+    </div>
+    <ul class='bullets'>
+      <li>Envie de partager le quotidien d’une professionnelle vraiment essentielle ?</li>
+      <li>Envie de découvrir un métier qui ne peut être remplacé par l’IA ni délocalisé ?</li>
+      <li>Envie d’être embarqué dans les aventures d’une aide à domicile belge et punk ?</li>
+    </ul>
+    <img src='auteur.jpg' alt='Photo de l’autrice' class='author-photo'>
+    <form action='https://formspree.io/f/yourformid' method='POST'>
+      <label for='name'>Nom et prénom</label>
+      <input type='text' id='name' name='Nom' required>
+      <label for='email'>Email</label>
+      <input type='email' id='email' name='Email' required>
+      <label for='address'>Adresse de livraison</label>
+      <textarea id='address' name='Adresse' rows='3' required></textarea>
+      <label for='quantity'>Quantité</label>
+      <input type='number' id='quantity' name='Quantité' min='1' value='1' required>
+      <button type='submit'>Précommander (envoi des infos à l’autrice)</button>
+    </form>
+    <div class='paypal-section'>
+      <div id='paypal-container'></div>
+      <script>
+        paypal.HostedButtons({ hostedButtonId: 'YOUR_HOSTED_BUTTON_ID' }).render('#paypal-container');
+      </script>
+    </div>
+  </div>
+  <footer>
+    Contact : <a href='mailto:sechezmoibienlaraie@proton.me'>sechezmoibienlaraie@proton.me</a>
+  </footer>
+</body>
+</html>
